@@ -1,0 +1,75 @@
+/* === General Layout === */
+body {
+  background-color: #f8f9fa;
+  font-family: "Poppins", sans-serif;
+  margin: 0;
+  padding: 0;
+}
+
+/* === Sidebar === */
+.sidebar {
+  background: linear-gradient(180deg, #0d6efd, #0a58ca);
+  color: white;
+  width: 250px;
+  height: 100vh;
+  position: fixed;
+  padding: 25px 15px;
+  box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
+}
+
+.sidebar h4 {
+  text-align: center;
+  font-weight: bold;
+  margin-bottom: 20px;
+}
+
+.sidebar a {
+  color: #ffffff;
+  text-decoration: none;
+  display: block;
+  padding: 10px 12px;
+  border-radius: 8px;
+  transition: background 0.3s;
+}
+
+.sidebar a:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* === Logout Button === */
+.sidebar .btn-danger {
+  background-color: #dc3545;
+  border: none;
+  transition: background 0.3s;
+}
+
+.sidebar .btn-danger:hover {
+  background-color: #bb2d3b;
+}
+
+/* === Main Content === */
+.content {
+  margin-left: 270px;
+  padding: 40px;
+}
+
+.content h2 {
+  color: #0d6efd;
+  font-weight: bold;
+}
+
+/* === Cards & Tables === */
+.card {
+  border-radius: 15px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+  background: white;
+}
+
+.table th {
+  background-color: #0d6efd;
+  color: white;
+}
+
+.btn-primary {
+  border-radius: 8px;
+}

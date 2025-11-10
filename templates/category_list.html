@@ -1,0 +1,94 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Category List | Stock Management System</title>
+
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<body>
+  <!-- Sidebar -->
+  <div class="sidebar text-center">
+    <img src="{% static 'images/logo.png' %}" alt="Logo" class="mb-3" width="80">
+    <h5>📦 Stock Manager</h5>
+    <hr>
+    <a href="{% url 'dashboard' %}">🏠 Dashboard</a>
+    <a href="{% url 'product_list' %}">📋 Products</a>
+    <a href="{% url 'category_list' %}" class="bg-primary rounded">📂 Categories</a>
+    <a href="{% url 'add_product' %}">➕ Add Product</a>
+    <a href="{% url 'add_category' %}">📁 Add Category</a>
+    <hr>
+    <form method="post" action="{% url 'logout' %}">
+      {% csrf_token %}
+      <button type="submit" class="btn btn-danger w-75 mb-2">🚪 Logout</button>
+    </form>
+  </div>
+
+  <!-- Main Content -->
+  <div class="content">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+      <h2 class="fw-bold text-primary">📂 Category List</h2>
+      <a href="{% url 'add_category' %}" class="btn btn-success shadow-sm">+ Add Category</a>
+    </div>
+
+    <!-- Search Bar -->
+    <form method="GET" class="d-flex mb-4" style="max-width: 400px;">
+      <input type="text" name="q" class="form-control me-2 shadow-sm" 
+             placeholder="Search categories..." value="{{ request.GET.q }}">
+      <button type="submit" class="btn btn-outline-primary">Search</button>
+    </form>
+
+    <!-- Category Table -->
+    <div class="card p-4 shadow-sm">
+      {% if categories %}
+        <table class="table table-hover align-middle">
+          <thead class="table-light">
+            <tr>
+              <th scope="col">#</th>
+              <th scope="col">Category Name</th>
+              <th scope="col">Description</th>
+              <th scope="col" class="text-center">Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for category in categories %}
+              <tr>
+                <td>{{ forloop.counter }}</td>
+                <td class="fw-semibold">{{ category.name }}</td>
+                <td>{{ category.description|default:"—" }}</td>
+                <td class="text-center">
+                  <a href="{% url 'edit_category' category.id %}" class="btn btn-warning btn-sm me-2">
+                    ✏️ Edit
+                  </a>
+                  <a href="{% url 'delete_category' category.id %}" 
+                     class="btn btn-danger btn-sm"
+                     onclick="return confirm('Are you sure you want to delete this category?');">
+                    🗑 Delete
+                  </a>
+                </td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      {% else %}
+        <p class="text-center text-muted mb-0">No categories found.</p>
+      {% endif %}
+    </div>
+
+    <!-- Footer -->
+    <footer class="mt-4 text-center text-muted">
+      <small>© {{ now|date:"Y" }} Stock Management System</small>
+    </footer>
+  </div>
+</body>
+</html>
+
+
+
+

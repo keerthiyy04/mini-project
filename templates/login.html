@@ -1,0 +1,60 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Login | Stock Management System</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body {
+      background: linear-gradient(135deg, #0d6efd, #6ea8fe);
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .login-card {
+      background: white;
+      border-radius: 15px;
+      padding: 40px;
+      width: 400px;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+    img.logo {
+      width: 70px;
+      height: 70px;
+      margin-bottom: 15px;
+    }
+    h2 {
+      color: #0d6efd;
+      font-weight: 600;
+      margin-bottom: 25px;
+    }
+    .btn-primary {
+      width: 100%;
+      border-radius: 10px;
+    }
+    a {
+      text-decoration: none;
+      color: #0d6efd;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <div class="login-card">
+    {% comment %} Optional Logo {% endcomment %}
+    <h2>Stock Management System</h2>
+    <form method="post">
+      {% csrf_token %}
+      {{ form.as_p }}
+      <button type="submit" class="btn btn-primary mt-3">Login</button>
+    </form>
+    <p class="mt-3">Don't have an account? <a href="{% url 'register' %}">Register</a></p>
+  </div>
+</body>
+</html>
+
