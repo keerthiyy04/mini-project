@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+
+{% block title %}Reports Dashboard | Stock Management{% endblock %}
+
+{% block content %}
+
+<!-- JSON Safe Values -->
+{{ total_sales|default:0|json_script:"totalSalesData" }}
+{{ total_purchases|default:0|json_script:"totalPurchasesData" }}
+{{ profit|default:0|json_script:"profitData" }}
+
+<!-- Monthly sales chart data -->
+{{ months|json_script:"monthsData" }}
+{{ sales_data|json_script:"salesData" }}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="fw-bold text-primary">📊 Reports Dashboard</h2>
+</div>
+
+<!-- Summary Cards -->
+<div class="row g-4 mb-4">
+
+    <div class="col-md-4">
+        <div class="card shadow-sm border-0">
+            <div class="card-body text-center">
+                <h6 class="text-muted">Total Sales</h6>
+                <h3 class="fw-bold text-success">{{ total_sales }}</h3>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card shadow-sm border-0">
+            <div class="card-body text-center">
+                <h6 class="text-muted">Total Purchases</h6>
+                <h3 class="fw-bold text-danger">{{ total_purchases }}</h3>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card shadow-sm border-0">
+            <div class="card-body text-center">
+                <h6 class="text-muted">Profit</h6>
+                <h3 class="fw-bold text-primary">{{ profit }}</h3>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<!-- BAR CHART (Already Present) -->
+<div class="card shadow-sm border-0 p-4 mb-4">
+    <canvas id="reportChart"></canvas>
+</div>
+
+<!-- MONTHLY SALES LINE CHART -->
+<div class="card shadow-sm border-0 p-4">
+    <h4 class="fw-bold text-primary mb-3">📈 Monthly Sales</h4>
+    <canvas id="monthlySalesChart"></canvas>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+/* Read JSON-safe Numbers */
+const total_sales = JSON.parse(document.getElementById)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

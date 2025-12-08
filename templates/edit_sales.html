@@ -1,0 +1,116 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Edit Sale | Stock System{% endblock %}
+
+{% block content %}
+
+<style>
+    /* Background Image */
+    .page-bg {
+        background-image: url("{% static 'images/pexels-pixabay-264636.jpg' %}");
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        height: 100vh;
+        padding: 40px;
+    }
+
+    /* Glass Card */
+    .glass-card {
+        backdrop-filter: blur(12px);
+        background: rgba(255, 255, 255, 0.18);
+        border-radius: 20px;
+        padding: 35px;
+        width: 60%;
+        margin: auto;
+        margin-top: 40px;
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        border: 1px solid rgba(255, 255, 255, 0.3);
+    }
+
+    .glass-card h2 {
+        text-align: center;
+        margin-bottom: 25px;
+        color: #ffffff;
+        font-weight: 600;
+    }
+
+    /* Input Fields */
+    .glass-card input,
+    .glass-card select {
+        width: 100%;
+        padding: 12px;
+        margin-top: 6px;
+        margin-bottom: 18px;
+        border-radius: 10px;
+        border: none;
+        outline: none;
+        background: rgba(255, 255, 255, 0.85);
+        font-size: 16px;
+    }
+
+    /* Button */
+    .glass-btn {
+        width: 100%;
+        padding: 14px;
+        border: none;
+        background: #2563eb;
+        color: white;
+        border-radius: 10px;
+        font-size: 18px;
+        cursor: pointer;
+        font-weight: 600;
+        transition: 0.3s;
+    }
+
+    .glass-btn:hover {
+        background: #1d4ed8;
+    }
+</style>
+
+<div class="page-bg">
+    <div class="glass-card">
+
+        <h2>Edit Sale</h2>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <!-- Product -->
+            <label>Product</label>
+            <select name="product" required>
+                <option value="">Select Product</option>
+                {% for product in products %}
+                    <option value="{{ product.id }}" {% if product.id == sale.product.id %}selected{% endif %}>
+                        {{ product.name }}
+                    </option>
+                {% endfor %}
+            </select>
+
+            <!-- Quantity -->
+            <label>Quantity</label>
+            <input type="number" name="quantity" value="{{ sale.quantity }}" required>
+
+            <!-- Sale Price -->
+            <label>Sale Price (₹)</label>
+            <input type="number" step="0.01" name="sale_price" value="{{ sale.sale_price }}" required>
+
+            <!-- Date -->
+            <label>Date</label>
+            <input type="date" name="date" value="{{ sale.date }}" required>
+
+            <!-- Button -->
+            <button type="submit" class="glass-btn">Update Sale</button>
+        </form>
+
+    </div>
+</div>
+
+{% endblock %}
+
+
+
+
+
+

@@ -2,59 +2,131 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <title>Login | Stock Management System</title>
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-  <style>
-    body {
-      background: linear-gradient(135deg, #0d6efd, #6ea8fe);
-      height: 100vh;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-    }
-    .login-card {
-      background: white;
-      border-radius: 15px;
-      padding: 40px;
-      width: 400px;
-      box-shadow: 0 5px 20px rgba(0,0,0,0.1);
-      text-align: center;
-    }
-    img.logo {
-      width: 70px;
-      height: 70px;
-      margin-bottom: 15px;
-    }
-    h2 {
-      color: #0d6efd;
-      font-weight: 600;
-      margin-bottom: 25px;
-    }
-    .btn-primary {
-      width: 100%;
-      border-radius: 10px;
-    }
-    a {
-      text-decoration: none;
-      color: #0d6efd;
-    }
-    a:hover {
-      text-decoration: underline;
-    }
-  </style>
+    <meta charset="UTF-8">
+    <title>Login | Stock Management</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            font-family: 'Poppins', sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Background image from local static folder */
+        .bg-image {
+            background: url("{% static 'images/pexels-pixabay-264636.jpg' %}") 
+                no-repeat center center / cover;
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            filter: brightness(0.65); /* darken slightly */
+        }
+
+        .bg-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.3);
+            z-index: 1;
+        }
+
+        /* Login card styling */
+        .login-card {
+            width: 400px;
+            padding: 30px;
+            border-radius: 20px;
+            background: #ffffff;
+            box-shadow: 0px 8px 25px rgba(0, 0, 0, 0.3);
+            position: relative;
+            z-index: 2;
+            animation: fadeIn 0.8s ease-in-out;
+        }
+
+        .login-card h3 {
+            font-weight: 700;
+            color: #0d6efd;
+        }
+
+        .btn-login {
+            border-radius: 30px;
+            font-weight: 600;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(25px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .top-icon {
+            font-size: 60px;
+            color: #0d6efd;
+            text-align: center;
+            display: block;
+        }
+
+        @media (max-width: 480px) {
+            .login-card {
+                width: 90%;
+                padding: 20px;
+            }
+            .top-icon {
+                font-size: 50px;
+            }
+        }
+    </style>
 </head>
 <body>
+
+  <div class="bg-image"></div>
+  <div class="bg-overlay"></div>
+
   <div class="login-card">
-    {% comment %} Optional Logo {% endcomment %}
-    <h2>Stock Management System</h2>
-    <form method="post">
-      {% csrf_token %}
-      {{ form.as_p }}
-      <button type="submit" class="btn btn-primary mt-3">Login</button>
-    </form>
-    <p class="mt-3">Don't have an account? <a href="{% url 'register' %}">Register</a></p>
+      <span class="top-icon">🛒</span>
+      <h3 class="text-center mb-3">Stock Management</h3>
+      <p class="text-center text-muted">Login to continue</p>
+
+      <form method="POST">
+          {% csrf_token %}
+
+          <div class="mb-3">
+              <label class="form-label fw-semibold">Username</label>
+              <input type="text" class="form-control" name="username" placeholder="Enter username" required>
+          </div>
+
+          <div class="mb-3">
+              <label class="form-label fw-semibold">Password</label>
+              <input type="password" class="form-control" name="password" placeholder="Enter password" required>
+          </div>
+
+
+          <button type="submit" class="btn btn-primary w-100 btn-login mt-3">Login</button>
+      </form>
   </div>
+
 </body>
 </html>
+
+
+
+
+
+
+
+
+
+
+
+
 
